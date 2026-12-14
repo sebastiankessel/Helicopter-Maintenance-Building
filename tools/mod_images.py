@@ -2,7 +2,7 @@
 """Builds the mod.io images, 1920x1080: _metadata/0.png (cover) and 1.png (first gallery image).
 Same look as Line Manager Stats (line-manager-expanded/tools/mod_images.py) and Easy Platform Choices: blue
 diagonal gradient, Lato, white bold title, amber bar, light summary, the in-game screenshot as a rounded card on
-the right, a short line of facts under it, and the Kesso247 logo bottom-left (24 px in).
+the right, and the Kesso247 logo bottom-left (24 px in).
 Dev only, not shipped. Needs Pillow.
 
 Usage: python3 tools/mod_images.py [brand dir] [output dir]
@@ -84,10 +84,7 @@ def cover():
     for line in wrap(d, "Maintain your helicopters without building a whole heliport with landing pads.", body, 700):
         d.text((120, y), line, font=body, fill=SUB)
         y += 58
-    ch = paste_card(bg, SHOT.crop(CROP), 940, 170, 920)
-    note = "800 m range  ·  from 1950  ·  works with Station Range"
-    nf = font("Regular", 30)
-    d.text((940 + (920 - d.textlength(note, font=nf)) / 2, 170 + ch + 50), note, font=nf, fill=SUB)
+    paste_card(bg, SHOT.crop(CROP), 940, 170, 920)
     add_logo(bg)
     return bg
 
