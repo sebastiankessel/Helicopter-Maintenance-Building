@@ -38,6 +38,8 @@ Add your mod list and the lines from `stdout.txt` that start with `[kesso247_hel
   vehicles to `HELICOPTER`, sets the cost and swaps the workshop for the base heliport's hangar at 60 %. Road maintenance buildings stay as they are.
 - Mods that recognise the base maintenance buildings by script path, such as Cargo & Passenger Station Range,
   recognise this one too, so they need no change.
+- The menu icon and preview are crops of the base game's heliport icons (`stations/air/heliport@2x.tga`,
+  `heliport_preview@2x.tga`), without the landing pad. The hangar model is the base game's `heliport.mdl`.
 
 ## Development
 

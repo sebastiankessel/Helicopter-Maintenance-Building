@@ -88,7 +88,8 @@ The manual doesn't cover these yet. They come from the base game's files and fro
   with `:gsub("^.-::", ""):gsub("@.*$", ""):gsub("%.lua$", "")`.
 - A construction can run another mod's or the base game's script: `updateScript.fileName =
   "::/depots/road/road_maint_station.script@updateFn"`; its `params` arrive as the script's `captureParams`.
-- Base asset paths: menu icon `::/stations/air/heliport@2x.tga`, preview `::/stations/air/heliport_preview@2x.tga`,
+- Base asset paths: heliport icon `::/stations/air/heliport@2x.tga`, preview `::/stations/air/heliport_preview@2x.tga`
+  (both show the landing pad; ours are crops of them, without it, in `content/depots/air/`),
   hangar `::/stations/air/heliport/heliport.mdl`, road maintenance
   `sound/truckdepot.snd`.
 - Mod tags come from mod.io at runtime. Tags in use include `Maintenance Building`, `Helicopter`, `Depot`,
