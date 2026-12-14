@@ -1,5 +1,11 @@
--- Helicopter maintenance building. Built like the base game's depots/rail|road|water/*_maint_station.con.lua
--- (build 40460): same templates per era, cost and menu placement, in the air buildings menu.
+-- Helicopter maintenance building, in the air buildings menu.
+--
+-- Built like the base game's depots/rail|road|water/*_maint_station.con.lua (build 40460). It reuses the base
+-- road maintenance building's script, so it gets that building's model, props, ground and snapping. The flag in
+-- updateScript.params tells this mod's mod.script.lua to switch the maintained vehicles to helicopters.
+--
+-- Because the script path is the base one, mods that support the base maintenance buildings by script path
+-- (Cargo & Passenger Station Range: maintenance range slider, building card, Apply to all) support this one too.
 local function makeConstructionTemplates()
 	local templates = {}
 
@@ -42,7 +48,7 @@ local function makeConstructionTemplates()
 			},
 		})
 	end
-	addTemplate(1940, 1980)
+	addTemplate(1950, 1980)
 	addTemplate(1980, 0)
 
 	return templates
@@ -61,12 +67,14 @@ return {
 	subConstructionNamePrefix = "{constructionName}",
 	order = 1000,
 	updateScript = {
-		fileName = "heli_maint_station.script@updateFn",
+		fileName = "::/depots/road/road_maint_station.script@updateFn",
 		params = {
+			radius = 800,
+			kesso247HelicopterMaintenance = true,
 		}
 	},
 	createTemplateScript = {
-		fileName = "heli_maint_station.script@createTemplateFn",
+		fileName = "::/depots/road/road_maint_station.script@createTemplateFn",
 		params = {
 		}
 	},
