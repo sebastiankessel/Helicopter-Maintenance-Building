@@ -73,6 +73,23 @@ return {
 	namePrefix = _("{townName} Helicopter Maintenance"),
 	subConstructionNamePrefix = "{constructionName}",
 	order = 1000,
+	-- Which base-game models dress the building (see mod.script.lua). The value arrives as params.kesso247_heli_look.
+	params = {
+		{
+			key = "kesso247_heli_look",
+			name = _("KESSO247_HELI_LOOK"),
+			tooltip = _("KESSO247_HELI_LOOK_TOOLTIP"),
+			values = { _("KESSO247_HELI_LOOK_WORKSHOP"), _("KESSO247_HELI_LOOK_HELIPAD"), _("KESSO247_HELI_LOOK_HANGAR"), _("KESSO247_HELI_LOOK_SMALL_HANGAR") },
+			numbers = { 1, 2, 3, 4 },
+			defaultIndex = 0,
+			uiType = "ComboBox",
+			location = "Toolbar",
+			displayMode = "Vertical",
+			yearFrom = 0,
+			yearTo = 0,
+			postConstructionModifiable = true,
+		},
+	},
 	updateScript = {
 		fileName = "::/depots/road/road_maint_station.script@updateFn",
 		params = {
