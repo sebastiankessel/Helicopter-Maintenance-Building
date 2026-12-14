@@ -4,14 +4,12 @@ A Transport Fever 3 mod. It adds a **Helicopter Maintenance Building** that you 
 train, road and ship maintenance buildings of the base game. In a radius of 800 m around the building, helicopters are
 automatically maintained. It is a maintenance building only: you can't buy or store helicopters there.
 
-This mod is a beta version. It was tested only on Mac with Steam.
-
 ## How to use it
 
 - Open the air menu, then **Buildings**, and pick **Helicopter Maintenance Building**. It is available from 1950, when
   the first helicopters come.
 - Place it next to a road, near your helicopter stops. The range circle shows which area it covers.
-- It costs the same as the train and ship maintenance buildings. It uses the look of the road maintenance building.
+- It costs the same as the train and ship maintenance buildings. It looks like the base game heliport's helicopter hangar, at a smaller size.
 - Use the bulldozer to remove it, like any other building.
 
 ## Works with
@@ -37,7 +35,7 @@ Add your mod list and the lines from `stdout.txt` that start with `[kesso247_hel
 - `content/depots/air/heli_maint_station.con.lua` is the building. It runs the base game's road maintenance script
   (`::/depots/road/road_maint_station.script`), with an 800 m range and a flag in its script params.
 - `content/mod.script.lua` wraps that base script. Only for a construction with the flag, it changes the maintained
-  vehicles to `HELICOPTER` and sets the cost. Road maintenance buildings stay as they are.
+  vehicles to `HELICOPTER`, sets the cost and swaps the workshop for the base heliport's hangar at 60 %. Road maintenance buildings stay as they are.
 - Mods that recognise the base maintenance buildings by script path, such as Cargo & Passenger Station Range,
   recognise this one too, so they need no change.
 

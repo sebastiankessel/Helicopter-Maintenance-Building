@@ -1,8 +1,9 @@
 -- Helicopter maintenance building, in the air buildings menu.
 --
 -- Built like the base game's depots/rail|road|water/*_maint_station.con.lua (build 40460). It reuses the base
--- road maintenance building's script, so it gets that building's model, props, ground and snapping. The flag in
--- updateScript.params tells this mod's mod.script.lua to switch the maintained vehicles to helicopters.
+-- road maintenance building's script, so it gets that building's ground and snapping. The flag in updateScript.params
+-- tells this mod's mod.script.lua to switch the maintained vehicles to helicopters and to put up the heliport's
+-- hangar at 60 % instead of the workshop. Icon and preview are the base heliport's.
 --
 -- Because the script path is the base one, mods that support the base maintenance buildings by script path
 -- (Cargo & Passenger Station Range: maintenance range slider, building card, Apply to all) support this one too.
@@ -33,8 +34,8 @@ local function makeConstructionTemplates()
 			description = {
 				name = _("KESSO247_HELI_MAINT_STATION_NAME"),
 				description = _("KESSO247_HELI_MAINT_STATION_DESCRIPTION"),
-				icon = "::/depots/road/road_maint_station.tga",
-				previewIcon = "::/depots/road/road_maint_station_preview.tga",
+				icon = "::/stations/air/heliport@2x.tga",
+				previewIcon = "::/stations/air/heliport_preview@2x.tga",
 				attributes = {
 					noise = { 30, -1 },
 					pollution = { 50, -1 },
