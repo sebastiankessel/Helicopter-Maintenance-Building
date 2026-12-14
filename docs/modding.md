@@ -69,6 +69,30 @@ kesso247_helicopter_maintenance/
 - When the mod uses base-game files (models, textures), say so in the description.
 - Debug with the in-game console and `debugPrint(table)`. Prefix log lines with the mod id.
 
+## What we know from the game files (build 40460)
+
+The manual doesn't cover these yet. They come from the base game's files and from installed mods.
+
+- Maintenance buildings are constructions in `base/content/depots/<mode>/<mode>_maint_station.con.lua` with a
+  `.script.lua`. The script's subconstruction has a `depot = { catchmentArea = { radius, position }, transportModes,
+  maintenancePool }` and no lanes. That is the whole maintenance building; a depot with `inNodes`/`outNodes` and
+  `capacity` is the kind that buys and stores vehicles.
+- Ranges: rail 800 m, road 600 m (the road script takes `captureParams.radius`), ship 1400 m. Cost rail and ship
+  240000 / 40000 a year, road 60000 / 10000, times 3 from 1940 and 9 from 1980 in the menu.
+- Transport modes include `HELICOPTER`. Helicopters and the base helipad/heliport come in 1950.
+- Menus: `menuCategory.categories = { { category = "air_buildings", order = ... } }`. Air orders: airfield 5000,
+  airport 10000, heliport 15000, helipad 20000.
+- Map icons: `configureDepotHudIconsFn` takes `depotType` `ROAD`, `TRAM`, `RAIL` or `WATER` only.
+- `addModifier(name, fn)` in a `runFn`: names include `loadConstruction`, `loadMetaConstruction`, `loadScript`,
+  `loadModel`. A `loadScript` callback gets `(fileName, script)` and returns the script table; normalise `fileName`
+  with `:gsub("^.-::", ""):gsub("@.*$", ""):gsub("%.lua$", "")`.
+- A construction can run another mod's or the base game's script: `updateScript.fileName =
+  "::/depots/road/road_maint_station.script@updateFn"`; its `params` arrive as the script's `captureParams`.
+- Base asset paths: `::/depots/road/road_maint_station.tga` (also @2x), `road_maint_station_preview@2x.tga`,
+  `sound/truckdepot.snd`.
+- Mod tags come from mod.io at runtime. Tags in use include `Maintenance Building`, `Helicopter`, `Depot`,
+  `Airport/Heliport`, `Script Mod`.
+
 ## Publishing on mod.io (per `modding:general:publishing`)
 
 Publishing goes through the game's **Mod Hub**, not the mod.io API.

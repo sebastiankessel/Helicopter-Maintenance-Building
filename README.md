@@ -1,21 +1,24 @@
 # Helicopter Maintenance Building
 
-A Transport Fever 3 mod. It adds a **Helicopter maintenance** building that you can place on the map, like the
-train, road and boat maintenance buildings of the base game. Helicopters in its range get their service there.
+A Transport Fever 3 mod. It adds a **Helicopter Maintenance Building** that you can place on the map, like the
+train, road and ship maintenance buildings of the base game. In a radius of 800 m around the building, helicopters are
+automatically maintained. It is a maintenance building only: you can't buy or store helicopters there.
 
 This mod is a beta version. It was tested only on Mac with Steam.
 
 ## How to use it
 
-- Open the construction menu for air traffic and pick **Helicopter maintenance**.
-- Place it near your heliports. It works like the other maintenance buildings: vehicles in its range get serviced
-  there.
+- Open the air menu, then **Buildings**, and pick **Helicopter Maintenance Building**. It is available from 1950, when
+  the first helicopters come.
+- Place it next to a road, near your helicopter stops. The range circle shows which area it covers.
+- It costs the same as the train and ship maintenance buildings. It uses the look of the road maintenance building.
 - Use the bulldozer to remove it, like any other building.
 
 ## Works with
 
-- A maintenance range mod: if a mod that sets the range of the maintenance buildings is in the game, the helicopter
-  maintenance building uses the same range as the others.
+- **[Cargo & Passenger Station Range](https://mod.io/g/transportfever3/m/2x-cargo-station-range)**: its
+  **Maintenance range** applies to this building like to the base maintenance buildings: the slider when you place it,
+  the card when you select it, and **Apply to all depots**.
 
 ## Install
 
@@ -28,6 +31,15 @@ Open a bug report: https://github.com/sebastiankessel/Helicopter-Maintenance-Bui
 
 Add your mod list and the lines from `stdout.txt` that start with `[kesso247_helicopter_maintenance]`. The file is in
 `Steam/userdata/<your Steam id>/3493540/local/crash_dump`. Copy it before you start the game again.
+
+## How it works
+
+- `content/depots/air/heli_maint_station.con.lua` is the building. It runs the base game's road maintenance script
+  (`::/depots/road/road_maint_station.script`), with an 800 m range and a flag in its script params.
+- `content/mod.script.lua` wraps that base script. Only for a construction with the flag, it changes the maintained
+  vehicles to `HELICOPTER` and sets the cost. Road maintenance buildings stay as they are.
+- Mods that recognise the base maintenance buildings by script path, such as Cargo & Passenger Station Range,
+  recognise this one too, so they need no change.
 
 ## Development
 

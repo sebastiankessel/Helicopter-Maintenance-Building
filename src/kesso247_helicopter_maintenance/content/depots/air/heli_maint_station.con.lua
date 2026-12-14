@@ -19,6 +19,13 @@ local function makeConstructionTemplates()
 					heightmapContours = true,
 				}
 			},
+			-- There is no air depot type for the map icons; ROAD gives the maintenance building icon.
+			configureHudIconsScript = {
+				fileName = "::/gui/construction/construction_desc_hud_icons.script@configureDepotHudIconsFn",
+				params = {
+					depotType = "ROAD",
+				}
+			},
 			availability = {
 				yearFrom = from,
 				yearTo = to
