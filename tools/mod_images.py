@@ -81,8 +81,7 @@ def cover():
     d.rectangle((122, 572, 252, 580), fill=YELLOW)
     y = 630
     body = font("Light", 44)
-    for line in wrap(d, "A maintenance building for helicopters, like the train, road and ship maintenance "
-                     "buildings.", body, 700):
+    for line in wrap(d, "Maintain your helicopters without building a whole heliport with landing pads.", body, 700):
         d.text((120, y), line, font=body, fill=SUB)
         y += 58
     ch = paste_card(bg, SHOT.crop(CROP), 940, 170, 920)

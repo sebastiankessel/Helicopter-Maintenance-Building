@@ -2,7 +2,8 @@
 
 A Transport Fever 3 mod. It adds a **Helicopter Maintenance Building** that you can place on the map, like the
 train, road and ship maintenance buildings of the base game. In a radius of 800 m around the building, helicopters are
-automatically maintained. It is a maintenance building only: you can't buy or store helicopters there.
+automatically maintained. With it, you can maintain your helicopters without building a whole heliport with
+landing pads. It is a maintenance building only: you can't buy or store helicopters there.
 
 ## How to use it
 
