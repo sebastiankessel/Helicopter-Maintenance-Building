@@ -1,7 +1,9 @@
 # Helicopter-Maintenance-Building
 
 A Transport Fever 3 mod that adds a placeable helicopter maintenance building, like the base game's train, road and
-boat maintenance buildings. It must work with Seb's maintenance range mod whenever that mod is installed.
+boat maintenance buildings. It must work with Cargo & Passenger Station Range (`gabri_cargo_catchment_1`) whenever
+that mod is installed. How the mod does both is in `README.md` ("How it works"); what the game files show is in
+`docs/modding.md`.
 
 These notes started as a copy of Easy Platform Choices' `CLAUDE.md`. All of that repo's docs are kept, unchanged, in
 `docs/reference/easy-platform-choices/`.
