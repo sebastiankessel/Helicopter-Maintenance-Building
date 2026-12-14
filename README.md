@@ -10,7 +10,7 @@ landing pads. It is a maintenance building only: you can't buy or store helicopt
 - Open the air menu, then **Buildings**, and pick **Helicopter Maintenance Building**. It is available from 1950, when
   the first helicopters come.
 - Place it next to a road, near your helicopter stops. The range circle shows which area it covers.
-- It costs the same as the train and ship maintenance buildings. It looks like the base game heliport's helicopter hangar, at a smaller size.
+- It costs the same as the train and ship maintenance buildings.
 - Use the bulldozer to remove it, like any other building.
 
 ## Works with
