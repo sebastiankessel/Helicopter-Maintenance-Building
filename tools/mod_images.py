@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the mod.io images, 1920x1080: _metadata/0.png (cover) and 1.png (first gallery image).
+"""Builds the mod.io images, 1920x1080: _metadata/0.png (cover), 1.png (first gallery image, same card) and 2.png
+(feature card: Cargo & Passenger Station Range).
 Same look as Line Manager Stats (line-manager-expanded/tools/mod_images.py) and Easy Platform Choices: blue
 diagonal gradient, Lato, white bold title, amber bar, light summary, the in-game screenshot as a rounded card on
 the right, and the Kesso247 logo bottom-left (24 px in).
@@ -8,8 +9,10 @@ Dev only, not shipped. Needs Pillow.
 Usage: python3 tools/mod_images.py [brand dir] [output dir]
   brand dir   default ~/Development/kesso247-brand (fonts/Lato-*.ttf, logo/kesso247-logo@2x.png)
   output dir  default src/kesso247_helicopter_maintenance/_metadata
-The screenshot is assets/screenshots/building.png (Seb's in-game shot, 2026-12-13, 1640x1102). A new screenshot
-needs a new CROP.
+Screenshots (Seb's in-game shots, 2026-12-14), in assets/screenshots/:
+  world.png      3440x2098, the building with its 800 m range circle (cover)
+  range_mod.png  1272x556, the depot window with Cargo & Passenger Station Range's slider (2.png)
+A new screenshot needs new crops.
 """
 import os, sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -17,8 +20,12 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAND = sys.argv[1] if len(sys.argv) > 1 else os.path.expanduser("~/Development/kesso247-brand")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "src/kesso247_helicopter_maintenance/_metadata")
-SHOT = Image.open(os.path.join(ROOT, "assets/screenshots/building.png")).convert("RGB")
-CROP = (110, 150, 1170, 746)  # 16:9 around the building
+SHOTS = os.path.join(ROOT, "assets/screenshots")
+WORLD = Image.open(os.path.join(SHOTS, "world.png")).convert("RGB")
+WORLD_CROP = (380, 500, 2700, 1805)  # 16:9: the range circle, without the cut-off window on the right
+RANGE = Image.open(os.path.join(SHOTS, "range_mod.png")).convert("RGB")
+RANGE_CROP = (40, 30, 1198, 552)  # inside of the window: range slider and maintenance pool
+CIRCLE_CROP = (420, 540, 2720, 1834)  # the whole range circle around the building
 W, H = 1920, 1080
 YELLOW = (240, 184, 64)
 SUB = (214, 226, 242)
@@ -84,7 +91,34 @@ def cover():
     for line in wrap(d, "Maintain your helicopters without building a whole heliport with landing pads.", body, 700):
         d.text((120, y), line, font=body, fill=SUB)
         y += 58
-    paste_card(bg, SHOT.crop(CROP), 940, 170, 920)
+    paste_card(bg, WORLD.crop(WORLD_CROP), 940, 170, 920)
+    add_logo(bg)
+    return bg
+
+
+def range_card():
+    bg = background()
+    d = ImageDraw.Draw(bg)
+    kick = font("Bold", 30)
+    x = 118
+    for ch in "HELICOPTER MAINTENANCE":
+        d.text((x, 190), ch, font=kick, fill=YELLOW)
+        x += d.textlength(ch, font=kick) + 5
+    big = font("Bold", 96)
+    d.text((118, 250), "Adjustable", font=big, fill=WHITE)
+    d.text((118, 362), "range", font=big, fill=WHITE)
+    d.rectangle((122, 500, 252, 508), fill=YELLOW)
+    y = 556
+    body = font("Light", 40)
+    text = ("Works with Cargo & Passenger Station Range. With that mod installed, the building gets the same "
+            "Maintenance range slider as the game's own maintenance buildings, and the circle grows with it.")
+    for line in wrap(d, text, body, 700):
+        d.text((120, y), line, font=body, fill=SUB)
+        y += 54
+    paste_card(bg, RANGE.crop(RANGE_CROP), 940, 130, 920)
+    h = paste_card(bg, WORLD.crop(CIRCLE_CROP), 1240, 590, 620)
+    small = font("Regular", 28)
+    d.text((1240, 600 + h + 18), "The building and its range circle, 800 m at 1.00x", font=small, fill=SUB)
     add_logo(bg)
     return bg
 
@@ -92,6 +126,7 @@ def cover():
 img = cover()
 img.save(os.path.join(OUT, "0.png"), optimize=True)  # cover (mod grid)
 img.save(os.path.join(OUT, "1.png"), optimize=True)  # first gallery image
-for n in "01":
+range_card().save(os.path.join(OUT, "2.png"), optimize=True)  # feature card: Cargo & Passenger Station Range
+for n in "012":
     p = os.path.join(OUT, n + ".png")
     print(n, Image.open(p).size, os.path.getsize(p))

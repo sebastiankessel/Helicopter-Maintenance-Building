@@ -1,12 +1,20 @@
 # mod.io images (1920x1080, PNG)
 
 Same style as Line Manager Stats and Easy Platform Choices. `tools/mod_images.py` builds them in
-`src/kesso247_helicopter_maintenance/_metadata/` from `assets/screenshots/building.png` (Seb's in-game shot,
-2026-12-13), with Lato and the logo from `~/Development/kesso247-brand`:
+`src/kesso247_helicopter_maintenance/_metadata/` from Seb's in-game shots (2026-12-14) in `assets/screenshots/`, with
+Lato and the logo from `~/Development/kesso247-brand`:
+
+- `world.png`: the building placed in the world, with its 0 / 16 pool tag and its 800 m range circle.
+- `range_mod.png`: the building's window with the Maintenance range slider that Cargo & Passenger Station Range adds.
+
+Cards:
 
 - `0.png` (cover in the mod grid) and `1.png` (first gallery image), the same card: title, amber bar, one-line
-  summary, the screenshot as a rounded card on the right, a line of facts under it, the Kesso247 logo bottom-left.
+  summary, the range circle from `world.png` as a rounded card on the right, the Kesso247 logo bottom-left. The crop
+  leaves out the cut-off window on the right of the shot.
+- `2.png`, feature card "Adjustable range": kicker, title, amber bar, text about Cargo & Passenger Station Range on
+  the left; on the right the range window from `range_mod.png` (cut-off window edges cropped away) and a smaller card
+  of the whole range circle with a caption.
 
-To rebuild with a new screenshot: replace `assets/screenshots/building.png`, adjust `CROP` in the script, and run
-`python3 tools/mod_images.py`. More gallery images (2.png, ...) are feature cards: kicker, title, amber bar, text on
-the left and a screenshot card on the right (see `line-manager-expanded/tools/mod_images.py`).
+To rebuild with new screenshots: replace the files in `assets/screenshots/`, adjust the `*_CROP` boxes in the script,
+and run `python3 tools/mod_images.py`.
