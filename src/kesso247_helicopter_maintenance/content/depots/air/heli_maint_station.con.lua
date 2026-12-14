@@ -70,7 +70,7 @@ return {
 			heightmapContours = true,
 		}
 	},
-	namePrefix = _("{townName} Maintenance Building"),
+	namePrefix = _("{townName} Helicopter Maintenance"),
 	subConstructionNamePrefix = "{constructionName}",
 	order = 1000,
 	updateScript = {

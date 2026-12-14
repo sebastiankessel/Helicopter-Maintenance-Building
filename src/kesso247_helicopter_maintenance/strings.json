@@ -1,54 +1,67 @@
 {
     "en": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Helicopter Maintenance Building",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "In a radius around the building, helicopters are automatically maintained."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "In a radius around the building, helicopters are automatically maintained.",
+        "{townName} Helicopter Maintenance": "{townName} Helicopter Maintenance"
     },
     "de": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Hubschrauberwartungsgebäude",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Im Umkreis des Gebäudes werden Hubschrauber automatisch gewartet."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Im Umkreis des Gebäudes werden Hubschrauber automatisch gewartet.",
+        "{townName} Helicopter Maintenance": "{townName} Hubschrauberwartung"
     },
     "fr": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Bâtiment de maintenance des hélicoptères",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Dans un rayon autour du bâtiment, les hélicoptères sont entretenus automatiquement."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Dans un rayon autour du bâtiment, les hélicoptères sont entretenus automatiquement.",
+        "{townName} Helicopter Maintenance": "Maintenance des hélicoptères de {townName}"
     },
     "it": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Edificio di manutenzione elicotteri",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Nel raggio attorno all'edificio, gli elicotteri vengono mantenuti automaticamente."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Nel raggio attorno all'edificio, gli elicotteri vengono mantenuti automaticamente.",
+        "{townName} Helicopter Maintenance": "Manutenzione elicotteri di {townName}"
     },
     "es": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Edificio de mantenimiento de helicópteros",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "En un radio alrededor del edificio, los helicópteros reciben mantenimiento automáticamente."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "En un radio alrededor del edificio, los helicópteros reciben mantenimiento automáticamente.",
+        "{townName} Helicopter Maintenance": "Mantenimiento de helicópteros de {townName}"
     },
     "nl": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Helikopteronderhoudsgebouw",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Binnen een straal rond het gebouw worden helikopters automatisch onderhouden."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Binnen een straal rond het gebouw worden helikopters automatisch onderhouden.",
+        "{townName} Helicopter Maintenance": "{townName} Helikopteronderhoud"
     },
     "ja": {
         "KESSO247_HELI_MAINT_STATION_NAME": "ヘリコプター整備施設",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "施設の周囲の範囲内で、ヘリコプターが自動的に整備されます。"
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "施設の周囲の範囲内で、ヘリコプターが自動的に整備されます。",
+        "{townName} Helicopter Maintenance": "{townName} ヘリコプター整備"
     },
     "ko": {
         "KESSO247_HELI_MAINT_STATION_NAME": "헬리콥터 정비 건물",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "건물 주변 반경 안에서 헬리콥터가 자동으로 정비됩니다."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "건물 주변 반경 안에서 헬리콥터가 자동으로 정비됩니다.",
+        "{townName} Helicopter Maintenance": "{townName} 헬리콥터 정비"
     },
     "pl": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Budynek serwisowy śmigłowców",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "W promieniu wokół budynku śmigłowce są automatycznie serwisowane."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "W promieniu wokół budynku śmigłowce są automatycznie serwisowane.",
+        "{townName} Helicopter Maintenance": "Serwis śmigłowców {townName}"
     },
     "pt_BR": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Prédio de manutenção de helicópteros",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Em um raio ao redor do prédio, os helicópteros recebem manutenção automaticamente."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "Em um raio ao redor do prédio, os helicópteros recebem manutenção automaticamente.",
+        "{townName} Helicopter Maintenance": "Manutenção de helicópteros de {townName}"
     },
     "ru": {
         "KESSO247_HELI_MAINT_STATION_NAME": "Здание обслуживания вертолётов",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "В радиусе вокруг здания вертолёты обслуживаются автоматически."
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "В радиусе вокруг здания вертолёты обслуживаются автоматически.",
+        "{townName} Helicopter Maintenance": "Обслуживание вертолётов {townName}"
     },
     "zh_CN": {
         "KESSO247_HELI_MAINT_STATION_NAME": "直升机维护建筑",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "在建筑周围的范围内，直升机会自动得到维护。"
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "在建筑周围的范围内，直升机会自动得到维护。",
+        "{townName} Helicopter Maintenance": "{townName}直升机维护"
     },
     "zh_TW": {
         "KESSO247_HELI_MAINT_STATION_NAME": "直升機維護建築",
-        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "在建築周圍的範圍內，直升機會自動得到維護。"
+        "KESSO247_HELI_MAINT_STATION_DESCRIPTION": "在建築周圍的範圍內，直升機會自動得到維護。",
+        "{townName} Helicopter Maintenance": "{townName}直升機維護"
     }
 }
