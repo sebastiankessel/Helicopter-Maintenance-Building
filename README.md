@@ -44,6 +44,7 @@ Add your mod list and the lines from `stdout.txt` that start with `[kesso247_hel
 ## Development
 
 - `tools/deploy.sh` copies the mod into the game's staging area.
+- `tools/mod_images.py` builds the mod.io images (`docs/screenshots.md`).
 - `docs/modding.md` is how a TF3 mod is built, and the rules this repo follows.
 - `docs/testing.md` is the test in the game, and what each test round found.
 
