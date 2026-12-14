@@ -10,7 +10,7 @@
 
 - Air menu → Buildings: the building is there from 1950, with its name, description, icon and preview in the game's
   language. Before 1950 it is not.
-- Place it next to a road: it snaps to the road like the road maintenance building, shows an 800 m circle and costs
+- Place it next to a road: it snaps to the road like the road maintenance building, shows the small heliport hangar (no helicopter), shows an 800 m circle and costs
   the same as the train maintenance building.
 - Select it: the maintenance window shows helicopters only. Buses and trucks in range are not maintained by it.
 - A helicopter line in range: its helicopters get maintained (the window's vehicle list and statistics fill up).
