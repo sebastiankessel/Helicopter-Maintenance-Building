@@ -1,0 +1,33 @@
+{
+    "authors": [
+        {
+            "name": "Kesso247",
+            "role": "CREATOR"
+        }
+    ],
+    "description": "<p>This mod adds a Helicopter Maintenance Building, like the train, road and ship maintenance buildings of the base game. In a radius around the building, helicopters are automatically maintained. Find it in the air buildings menu.</p><p>THIS MOD IS A BETA VERSION. I TESTED IT ONLY ON MAC WITH STEAM. IF YOU HAVE A PROBLEM, TELL ME AND I WILL FIX IT.</p><p>Before you remove this mod from a save, bulldoze every helicopter maintenance building in it.</p><p>Works with <a href=\"https://mod.io/g/transportfever3/m/cargo-passenger-station-range\">Cargo &amp; Passenger Station Range</a>: its maintenance range setting also applies to this building.</p><p>The building uses the model of the base game's road maintenance building.</p><p>If you like this mod, please give it an upvote. If you do not like it, give a downvote and write a message, so that I can correct the problem.</p><p>----------</p>",
+    "localization": {
+        "es": {
+            "name": "Helicopter Maintenance (v1.0)",
+            "summary": "Un edificio de mantenimiento para helicópteros, como los de trenes, carreteras y barcos.",
+            "description": "<p>Este mod añade un edificio de mantenimiento de helicópteros, como los edificios de mantenimiento de trenes, carreteras y barcos del juego. En un radio alrededor del edificio, los helicópteros reciben mantenimiento automáticamente. Lo encuentras en el menú de edificios aéreos.</p><p>ESTE MOD ES UNA VERSIÓN BETA. LO PROBÉ SOLO EN MAC CON STEAM. SI TIENES UN PROBLEMA, AVÍSAME Y LO CORREGIRÉ.</p><p>Antes de quitar este mod de una partida, derriba todos los edificios de mantenimiento de helicópteros que haya en ella.</p><p>Funciona con <a href=\"https://mod.io/g/transportfever3/m/cargo-passenger-station-range\">Cargo &amp; Passenger Station Range</a>: su ajuste del alcance del mantenimiento también se aplica a este edificio.</p><p>El edificio usa el modelo del edificio de mantenimiento de carreteras del juego.</p><p>Si te gusta este mod, por favor dale un voto positivo. Si no te gusta, dale un voto negativo y escribe un mensaje, para que pueda corregir el problema.</p><p>----------</p>"
+        },
+        "de": {
+            "name": "Helicopter Maintenance (v1.0)",
+            "summary": "Ein Wartungsgebäude für Hubschrauber, wie die für Züge, Straßenfahrzeuge und Schiffe.",
+            "description": "<p>Dieser Mod fügt ein Hubschrauberwartungsgebäude hinzu, wie die Wartungsgebäude für Züge, Straßenfahrzeuge und Schiffe im Spiel. Im Umkreis des Gebäudes werden Hubschrauber automatisch gewartet. Du findest es im Menü der Luftfahrtgebäude.</p><p>DIES IST EINE BETAVERSION. ICH HABE SIE NUR AUF DEM MAC MIT STEAM GETESTET. WENN DU EIN PROBLEM HAST, SAG MIR BESCHEID, DANN BEHEBE ICH ES.</p><p>Bevor du diesen Mod aus einem Spielstand entfernst, reiße jedes Hubschrauberwartungsgebäude darin ab.</p><p>Funktioniert mit <a href=\"https://mod.io/g/transportfever3/m/cargo-passenger-station-range\">Cargo &amp; Passenger Station Range</a>: Dessen Einstellung für die Reichweite der Wartung gilt auch für dieses Gebäude.</p><p>Das Gebäude nutzt das Modell des Straßenwartungsgebäudes aus dem Spiel.</p><p>Wenn dir dieser Mod gefällt, gib ihm bitte ein Upvote. Wenn nicht, gib ein Downvote und schreib eine Nachricht, damit ich das Problem beheben kann.</p><p>Mit KI übersetzt. Wenn dir ein falscher Begriff auffällt, schlag bitte die richtige Übersetzung in einem GitHub-Issue vor: <a href=\"https://github.com/sebastiankessel/Helicopter-Maintenance-Building/issues\">https://github.com/sebastiankessel/Helicopter-Maintenance-Building/issues</a></p><p>----------</p>"
+        },
+        "zh_CN": {
+            "name": "Helicopter Maintenance (v1.0)",
+            "summary": "一座直升机维护建筑，与火车、道路和船舶维护建筑相同。",
+            "description": "<p>本模组添加一座直升机维护建筑，与游戏中的火车、道路和船舶维护建筑相同。在建筑周围的范围内，直升机会自动得到维护。可在航空建筑菜单中找到它。</p><p>本模组是测试版。我只在 Mac 版 Steam 上测试过。如果遇到问题，请告诉我，我会修复。</p><p>从存档中移除本模组之前，请拆除其中所有的直升机维护建筑。</p><p>可与 <a href=\"https://mod.io/g/transportfever3/m/cargo-passenger-station-range\">Cargo &amp; Passenger Station Range</a> 一起使用：其维护范围设置同样适用于本建筑。</p><p>本建筑使用游戏中道路维护建筑的模型。</p><p>如果您喜欢本模组，请点赞。如果不喜欢，请在点踩时留言，以便我修复问题。</p><p>本文由 AI 翻译。如果发现术语有误，请通过 GitHub issue 提出正确的译法：<a href=\"https://github.com/sebastiankessel/Helicopter-Maintenance-Building/issues\">https://github.com/sebastiankessel/Helicopter-Maintenance-Building/issues</a></p><p>----------</p>"
+        }
+    },
+    "name": "Helicopter Maintenance (v1.0)",
+    "summary": "A maintenance building for helicopters, like the train, road and ship maintenance buildings.",
+    "tags": [
+        "Maintenance Building",
+        "Air"
+    ],
+    "url": ""
+}

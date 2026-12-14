@@ -1,0 +1,21 @@
+{
+    "dependencies": null,
+    "incompatibilities": null,
+    "modId": "kesso247_helicopter_maintenance",
+    "options": null,
+    "params": [],
+    "postRunScript": {
+        "fileName": ""
+    },
+    "preRunScript": {
+        "fileName": ""
+    },
+    "revision": 1,
+    "runScript": {
+        "fileName": ""
+    },
+    "severityAdd": "None",
+    "severityRemove": "Critical",
+    "cosmetic": false,
+    "visible": true
+}
