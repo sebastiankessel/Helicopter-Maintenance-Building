@@ -1,6 +1,7 @@
 {
     "archives": null,
     "files": [
+        "depots/air/heli_maint_hud.script.lua",
         "depots/air/heli_maint_station.con.lua",
         "depots/air/heli_maint_station@2x.tga",
         "depots/air/heli_maint_station_preview@2x.tga",

@@ -15,7 +15,13 @@
 - Select it: the maintenance window shows helicopters only. Buses and trucks in range are not maintained by it.
 - A helicopter line in range: its helicopters get maintained (the window's vehicle list and statistics fill up).
 - A road maintenance building placed in the same game still maintains buses, trucks and trams.
-- Map icons: the building shows the maintenance building icon.
+- Click it: it plays the heliport's click sound, not the road depot's.
+- Normal map, no window or layer open: the building shows a blue pin with a helicopter and a wrench. Clicking the pin
+  opens the building.
+- Place a second one: the first one shows its wrench bar (used / 16) while you place. Heliports, airports and the other
+  stations and depots show their icons too.
+- Infrastructure view: the building shows the game's own maintenance building icon, as every maintenance building does.
+- `stdout.txt` has no error that names `heli_maint_hud`.
 - With Cargo & Passenger Station Range: the Maintenance range slider shows when placing; the building's card changes
   its range; Apply to all depots counts it.
 - Save, load: the building and its range stay.
