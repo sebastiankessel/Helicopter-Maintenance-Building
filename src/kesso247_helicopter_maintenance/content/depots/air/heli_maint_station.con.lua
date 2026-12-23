@@ -69,10 +69,6 @@ return {
 			heightmapContours = true,
 		}
 	},
-	-- The pin on the normal map.
-	hudIconScript = {
-		fileName = "kesso247_helicopter_maintenance::/depots/air/heli_maint_hud.script@hudIconFn",
-	},
 	namePrefix = _("{townName} Helicopter Maintenance"),
 	subConstructionNamePrefix = "{constructionName}",
 	order = 1000,

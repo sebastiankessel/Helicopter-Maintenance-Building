@@ -90,7 +90,7 @@ The manual doesn't cover these yet. They come from the base game's files and fro
 - Icon on the normal map: `hudIconScript` at the top level of the construction names a function that returns the icon.
   `HudIconMasterGame` (`gui/main/hud_icon_toolbox.tl`) calls it for the first subconstruction. Without it, a maintenance
   building has no icon there. `hud_icon_toolbox.PerkHudIcon{ class, path }` is a blue pin with any image; the base
-  Cleaning Plant uses it.
+  Cleaning Plant uses it. This mod has no pin: Seb decided against it (2026-12-23).
 - The infrastructure view and the building's own window draw their own icons. `hudIconScript` doesn't change them.
 - A `.script.lua` file returns its functions from `function data()`. The base game's `.script.tl` files return the
   table directly.

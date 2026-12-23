@@ -16,8 +16,7 @@
 - A helicopter line in range: its helicopters get maintained (the window's vehicle list and statistics fill up).
 - A road maintenance building placed in the same game still maintains buses, trucks and trams.
 - Click it: it plays the heliport's click sound, not the road depot's.
-- Normal map, no window or layer open: the building shows a blue pin with a helicopter and a wrench. Clicking the pin
-  opens the building.
+- Normal map, no window or layer open: the building shows no pin, like the base maintenance buildings.
 - Place a second one: the first one shows its wrench bar (used / 16) while you place. Heliports, airports and the other
   stations and depots show their icons too.
 - Infrastructure view: the building shows the game's own maintenance building icon, as every maintenance building does.
