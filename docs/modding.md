@@ -69,7 +69,7 @@ kesso247_helicopter_maintenance/
 - When the mod uses base-game files (models, textures), say so in the description.
 - Debug with the in-game console and `debugPrint(table)`. Prefix log lines with the mod id.
 
-## What we know from the game files (build 40460)
+## What we know from the game files (build 40464)
 
 The manual doesn't cover these yet. They come from the base game's files and from installed mods.
 
@@ -82,7 +82,25 @@ The manual doesn't cover these yet. They come from the base game's files and fro
 - Transport modes include `HELICOPTER`. Helicopters and the base helipad/heliport come in 1950.
 - Menus: `menuCategory.categories = { { category = "air_buildings", order = ... } }`. Air orders: airfield 5000,
   airport 10000, heliport 15000, helipad 20000.
-- Map icons: `configureDepotHudIconsFn` takes `depotType` `ROAD`, `TRAM`, `RAIL` or `WATER` only.
+- Icons while placing: `configureHudIconsScript` names a function that returns which existing buildings show an icon
+  (`componentTypes`, `params`), not an image. `ConstructionMenuHudIconMaster` draws them. The base
+  `configureDepotHudIconsFn` takes `depotType` `ROAD`, `TRAM`, `RAIL` or `WATER` only and hides every depot of another
+  kind, so ours returns the same table without `constructionType`. Then depots and stations of every kind show; there
+  is no filter for air only. Maintenance buildings show as a wrench bar with the used and total places.
+- Icon on the normal map: `hudIconScript` at the top level of the construction names a function that returns the icon.
+  `HudIconMasterGame` (`gui/main/hud_icon_toolbox.tl`) calls it for the first subconstruction. Without it, a maintenance
+  building has no icon there. `hud_icon_toolbox.PerkHudIcon{ class, path }` is a blue pin with any image; the base
+  Cleaning Plant uses it. This mod has no pin: Seb decided against it (2026-12-23).
+  The type definitions say that the map's `SUBCONSTRUCTION` filter only covers subconstructions of no other type, so it
+  may not show for a depot at all.
+- Bulldozer: its `hudIcons` have only `componentTypes`, so `ConstructionMenuHudIconMaster` ends at
+  `builtin.UseDefaultHudIcon`. For a maintenance building the engine (`VehicleMaintenanceStationItem`) always draws
+  `gui/hud/icons/building_depot_32.tga`; the path is fixed in the program, and no construction field changes it.
+  `heli_maint_bulldoze.script.lua` replaces the recipe for our building only, where that default icon would show.
+  `heli_maint_bulldoze.css.lua` copies the look of the game's pin.
+- The infrastructure view and the building's own window draw their own icons. `hudIconScript` doesn't change them.
+- A `.script.lua` file returns its functions from `function data()`. The base game's `.script.tl` files return the
+  table directly.
 - `addModifier(name, fn)` in a `runFn`: names include `loadConstruction`, `loadMetaConstruction`, `loadScript`,
   `loadModel`. A `loadScript` callback gets `(fileName, script)` and returns the script table; normalise `fileName`
   with `:gsub("^.-::", ""):gsub("@.*$", ""):gsub("%.lua$", "")`.
@@ -91,7 +109,12 @@ The manual doesn't cover these yet. They come from the base game's files and fro
 - Base asset paths: heliport icon `::/stations/air/heliport@2x.tga`, preview `::/stations/air/heliport_preview@2x.tga`
   (both show the landing pad; ours are crops of them, without it, in `content/depots/air/`),
   hangar `::/stations/air/heliport/heliport.mdl`, road maintenance
-  `sound/truckdepot.snd`.
+  `sound/truckdepot.snd` (an empty sound set, so it is silent).
+- Click sound: `soundConfig.effects.select`. The heliport's, `::/stations/air/sound/selected_heliport.wav`,
+  is airport terminal noise by its wav label, not a helicopter. Ours is the light helicopter's slow blades,
+  `::/vehicle/helicopter/shared/sound/helicopter_light/helicopter_light_slow_blades.wav`,
+  an engine loop without a fade at the end (Seb's choice). `selected_airdepot3.wav`, next to the heliport's, is a hangar
+  door. The heliport's sound set is `iron_ore_mine`, which plays by industry production; don't copy it.
 - Mod tags come from mod.io at runtime. Tags in use include `Maintenance Building`, `Helicopter`, `Depot`,
   `Airport/Heliport`, `Script Mod`.
 

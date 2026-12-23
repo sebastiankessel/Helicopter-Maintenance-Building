@@ -21,12 +21,9 @@ local function makeConstructionTemplates()
 					heightmapContours = true,
 				}
 			},
-			-- There is no air depot type for the map icons; ROAD gives the maintenance building icon.
+			-- The base function has no air depot type, so this mod brings its own (see heli_maint_hud.script.lua).
 			configureHudIconsScript = {
-				fileName = "::/gui/construction/construction_desc_hud_icons.script@configureDepotHudIconsFn",
-				params = {
-					depotType = "ROAD",
-				}
+				fileName = "kesso247_helicopter_maintenance::/depots/air/heli_maint_hud.script@configureHudIconsFn",
 			},
 			availability = {
 				yearFrom = from,
@@ -93,7 +90,7 @@ return {
 		},
 		effects = {
 			select = {
-				"::/depots/road/sound/selected_road_maint_station.wav",
+				"::/vehicle/helicopter/shared/sound/helicopter_light/helicopter_light_slow_blades.wav",
 			},
 		},
 		builderAudioRes = "::/gui/construction/sound/buildoze_construction_small.builder_audio",
