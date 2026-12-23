@@ -41,7 +41,7 @@ Add your mod list and the lines from `stdout.txt` that start with `[kesso247_hel
   recognise this one too, so they need no change.
 - `content/depots/air/heli_maint_hud.script.lua` chooses which buildings show an icon while you place this one, so the
   helicopter maintenance buildings already on the map show too.
-- The click sound is the base heliport's (`stations/air/sound/selected_heliport.wav`).
+- The click sound is the base game's hangar door (`stations/air/sound/selected_airdepot3.wav`).
 - The menu icon and preview are crops of the base game's heliport icons (`stations/air/heliport@2x.tga`,
   `heliport_preview@2x.tga`), without the landing pad. The hangar model is the base game's `heliport.mdl`.
 

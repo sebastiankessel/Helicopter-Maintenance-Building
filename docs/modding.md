@@ -103,8 +103,9 @@ The manual doesn't cover these yet. They come from the base game's files and fro
   (both show the landing pad; ours are crops of them, without it, in `content/depots/air/`),
   hangar `::/stations/air/heliport/heliport.mdl`, road maintenance
   `sound/truckdepot.snd` (an empty sound set, so it is silent).
-- Click sound: `soundConfig.effects.select`. The heliport's is `::/stations/air/sound/selected_heliport.wav`. The
-  heliport's sound set is `iron_ore_mine`, which plays by industry production; don't copy it.
+- Click sound: `soundConfig.effects.select`. The heliport's, `::/stations/air/sound/selected_heliport.wav`,
+  is airport terminal noise by its wav label, not a helicopter. Ours is `selected_airdepot3.wav` in the same folder, a
+  hangar door. The heliport's sound set is `iron_ore_mine`, which plays by industry production; don't copy it.
 - Mod tags come from mod.io at runtime. Tags in use include `Maintenance Building`, `Helicopter`, `Depot`,
   `Airport/Heliport`, `Script Mod`.
 
