@@ -76,6 +76,8 @@ The mod is published on mod.io, the official TF3 mod browser. Publishing goes th
 - Mods must be free and non-commercial, and must not contain content we lack the rights to. Borrowed code keeps its copyright notice (list it in `THIRD_PARTY_NOTICES.md`). When using base-game files, state the source.
 - Tags: choose at most three from `modding:general:modtags`. A UI/script mod uses `Script Mod`.
 - Set `url` in `modinfo.json` to the mod.io page once it exists.
+- A feature PR includes everything the upload needs: the version in the mod name, `CHANGELOG.md`, the changelog in every
+  description, `revision`, and image cards that match the features (`tools/mod_images.py`).
 
 ## GUI modding (not in the manual yet)
 

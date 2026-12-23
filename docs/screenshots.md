@@ -6,6 +6,8 @@ Lato and the logo from `~/Development/kesso247-brand`:
 
 - `world.png`: the building placed in the world, with its 0 / 16 pool tag and its 800 m range circle.
 - `range_mod.png`: the building's window with the Maintenance range slider that Cargo & Passenger Station Range adds.
+- `bulldozer.png`: the bulldozer open (2026-12-23), taken before v1.1, so its pin is still the plain garage.
+- `assets/icons/`: the pin's background and garage-and-helicopter icon, from the base game's `gui.zip`.
 
 Cards:
 
@@ -15,6 +17,11 @@ Cards:
 - `2.png`, feature card "Adjustable range": kicker, title, amber bar, text about Cargo & Passenger Station Range on
   the left; on the right the range window from `range_mod.png` (cut-off window edges cropped away) and a smaller card
   of the whole range circle with a caption.
+- `3.png`, feature card "Helicopter icon and sound" (v1.1): on the right `bulldozer.png`, with the v1.1 pin drawn over
+  the old one, and a smaller crop of `world.png` with the wrench tag. Replace the drawn pin with a real v1.1 shot when
+  there is one.
+
+Every new version updates the cards to match its features, in the same PR.
 
 To rebuild with new screenshots: replace the files in `assets/screenshots/`, adjust the `*_CROP` boxes in the script,
 and run `python3 tools/mod_images.py`.

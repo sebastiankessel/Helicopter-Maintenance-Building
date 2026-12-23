@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the mod.io images, 1920x1080: _metadata/0.png (cover), 1.png (first gallery image, same card) and 2.png
-(feature card: Cargo & Passenger Station Range).
+"""Builds the mod.io images, 1920x1080: _metadata/0.png (cover), 1.png (first gallery image, same card), 2.png
+(feature card: Cargo & Passenger Station Range) and 3.png (feature card: icons and click sound, v1.1).
 Same look as Line Manager Stats (line-manager-expanded/tools/mod_images.py) and Easy Platform Choices: blue
 diagonal gradient, Lato, white bold title, amber bar, light summary, the in-game screenshot as a rounded card on
 the right, and the Kesso247 logo bottom-left (24 px in).
@@ -9,9 +9,11 @@ Dev only, not shipped. Needs Pillow.
 Usage: python3 tools/mod_images.py [brand dir] [output dir]
   brand dir   default ~/Development/kesso247-brand (fonts/Lato-*.ttf, logo/kesso247-logo@2x.png)
   output dir  default src/kesso247_helicopter_maintenance/_metadata
-Screenshots (Seb's in-game shots, 2026-12-14), in assets/screenshots/:
+Seb's in-game shots, in assets/screenshots/:
   world.png      3440x2098, the building with its 800 m range circle (cover)
   range_mod.png  1272x556, the depot window with Cargo & Passenger Station Range's slider (2.png)
+  bulldozer.png  1334x1716, the bulldozer before v1.1, with the plain garage pin (3.png). The card covers that pin with
+                 the v1.1 one, drawn from the game's own images in assets/icons/. With a v1.1 shot, drop draw_pin().
 A new screenshot needs new crops.
 """
 import os, sys
@@ -26,6 +28,11 @@ WORLD_CROP = (380, 500, 2700, 1805)  # 16:9: the range circle, without the cut-o
 RANGE = Image.open(os.path.join(SHOTS, "range_mod.png")).convert("RGB")
 RANGE_CROP = (40, 30, 1198, 552)  # inside of the window: range slider and maintenance pool
 CIRCLE_CROP = (420, 540, 2720, 1834)  # the whole range circle around the building
+BULLDOZER = Image.open(os.path.join(SHOTS, "bulldozer.png")).convert("RGB")
+BULLDOZER_CROP = (330, 1130, 1130, 1500)  # the building with its pin
+PIN_BOX = (650, 1202, 92)  # x, y and width of the pin's body in bulldozer.png
+TAG_CROP = (1420, 1010, 1890, 1274)  # the building with its wrench tag in world.png
+ICONS = os.path.join(ROOT, "assets/icons")
 W, H = 1920, 1080
 YELLOW = (240, 184, 64)
 SUB = (214, 226, 242)
@@ -123,10 +130,57 @@ def range_card():
     return bg
 
 
+def draw_pin(img, x, y, w):
+    """The v1.1 bulldozer pin, like heli_maint_bulldoze.css.lua: dark background, white icon, padding 4 4 16 4 (@2x)."""
+    mask = Image.open(os.path.join(ICONS, "hud_background.png")).convert("L")
+    icon = Image.open(os.path.join(ICONS, "building_depot_helicopter_32.png")).convert("L")
+    pin = Image.new("RGB", mask.size, (40, 47, 54))
+    pin.paste(WHITE, (8, 8), icon)
+    # The body is the mask's opaque part; line it up with the pin in the screenshot.
+    left, top, right, _ = mask.point(lambda v: 255 if v > 127 else 0).getbbox()
+    k = w / (right - left)
+    size = (round(mask.width * k), round(mask.height * k))
+    img.paste(pin.resize(size, Image.LANCZOS), (round(x - left * k), round(y - top * k)), mask.resize(size, Image.LANCZOS))
+
+
+def icons_card():
+    bg = background()
+    d = ImageDraw.Draw(bg)
+    kick = font("Bold", 30)
+    x = 118
+    for ch in "HELICOPTER MAINTENANCE":
+        d.text((x, 190), ch, font=kick, fill=YELLOW)
+        x += d.textlength(ch, font=kick) + 5
+    big = font("Bold", 96)
+    d.text((118, 250), "Helicopter", font=big, fill=WHITE)
+    d.text((118, 362), "icon and sound", font=big, fill=WHITE)
+    d.rectangle((122, 500, 252, 508), fill=YELLOW)
+    y = 556
+    body = font("Light", 40)
+    text = ("The bulldozer shows a helicopter icon for the building. Click the building to hear rotor blades. "
+            "While you place another one, the ones already on the map show their icons.")
+    for line in wrap(d, text, body, 700):
+        d.text((120, y), line, font=body, fill=SUB)
+        y += 54
+    small = font("Regular", 28)
+    # Scale the shot first, so the pin is drawn sharp.
+    x1, y1, x2, y2 = BULLDOZER_CROP
+    k = 920 / (x2 - x1)
+    shot = BULLDOZER.crop(BULLDOZER_CROP).resize((920, round((y2 - y1) * k)), Image.LANCZOS)
+    draw_pin(shot, (PIN_BOX[0] - x1) * k, (PIN_BOX[1] - y1) * k, PIN_BOX[2] * k)
+    h = paste_card(bg, shot, 940, 110, 920)
+    d.text((940, 110 + h + 16), "In the bulldozer", font=small, fill=SUB)
+    h = paste_card(bg, WORLD.crop(TAG_CROP), 1240, 620, 620)
+    d.text((1240, 620 + h + 16), "While you place another one", font=small, fill=SUB)
+    add_logo(bg)
+    return bg
+
+
 img = cover()
 img.save(os.path.join(OUT, "0.png"), optimize=True)  # cover (mod grid)
 img.save(os.path.join(OUT, "1.png"), optimize=True)  # first gallery image
 range_card().save(os.path.join(OUT, "2.png"), optimize=True)  # feature card: Cargo & Passenger Station Range
-for n in "012":
+icons_card().save(os.path.join(OUT, "3.png"), optimize=True)  # feature card: icons and click sound (v1.1)
+for n in "0123":
     p = os.path.join(OUT, n + ".png")
     print(n, Image.open(p).size, os.path.getsize(p))
