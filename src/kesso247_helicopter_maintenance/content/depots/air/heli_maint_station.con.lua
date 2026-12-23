@@ -90,7 +90,7 @@ return {
 		},
 		effects = {
 			select = {
-				"::/stations/air/sound/selected_airdepot3.wav",
+				"::/vehicle/helicopter/shared/sound/helicopter_light/helicopter_light_slow_blades.wav",
 			},
 		},
 		builderAudioRes = "::/gui/construction/sound/buildoze_construction_small.builder_audio",

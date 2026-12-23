@@ -44,7 +44,8 @@ Add your mod list and the lines from `stdout.txt` that start with `[kesso247_hel
 - `content/depots/air/heli_maint_bulldoze.*` give the building a garage-and-helicopter pin in the bulldozer. The game has
   no setting for that icon, so the mod replaces the icon recipe of the construction tools. Every other building still
   gets the game's own icon, or that of another mod that replaced the recipe earlier.
-- The click sound is the base game's hangar door (`stations/air/sound/selected_airdepot3.wav`).
+- The click sound is the base game's light helicopter with slow blades
+  (`vehicle/helicopter/shared/sound/helicopter_light/helicopter_light_slow_blades.wav`).
 - The menu icon and preview are crops of the base game's heliport icons (`stations/air/heliport@2x.tga`,
   `heliport_preview@2x.tga`), without the landing pad. The hangar model is the base game's `heliport.mdl`.
 

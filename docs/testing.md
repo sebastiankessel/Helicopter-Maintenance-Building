@@ -15,7 +15,8 @@
 - Select it: the maintenance window shows helicopters only. Buses and trucks in range are not maintained by it.
 - A helicopter line in range: its helicopters get maintained (the window's vehicle list and statistics fill up).
 - A road maintenance building placed in the same game still maintains buses, trucks and trams.
-- Click it: it plays a hangar door, not the road depot's sound.
+- Click it: it plays rotor blades once (4.5 s), not the road depot's sound. It doesn't loop, and it doesn't end with a
+  hard cut.
 - Normal map, no window or layer open: the building shows no pin, like the base maintenance buildings.
 - Place a second one: the first one shows its wrench bar (used / 16) while you place. Heliports, airports and the other
   stations and depots show their icons too.
