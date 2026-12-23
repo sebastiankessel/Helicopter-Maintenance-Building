@@ -91,6 +91,13 @@ The manual doesn't cover these yet. They come from the base game's files and fro
   `HudIconMasterGame` (`gui/main/hud_icon_toolbox.tl`) calls it for the first subconstruction. Without it, a maintenance
   building has no icon there. `hud_icon_toolbox.PerkHudIcon{ class, path }` is a blue pin with any image; the base
   Cleaning Plant uses it. This mod has no pin: Seb decided against it (2026-12-23).
+  The type definitions say that the map's `SUBCONSTRUCTION` filter only covers subconstructions of no other type, so it
+  may not show for a depot at all.
+- Bulldozer: its `hudIcons` have only `componentTypes`, so `ConstructionMenuHudIconMaster` ends at
+  `builtin.UseDefaultHudIcon`. For a maintenance building the engine (`VehicleMaintenanceStationItem`) always draws
+  `gui/hud/icons/building_depot_32.tga`; the path is fixed in the program, and no construction field changes it.
+  `heli_maint_bulldoze.script.lua` replaces the recipe for our building only, where that default icon would show.
+  `heli_maint_bulldoze.css.lua` copies the look of the game's pin.
 - The infrastructure view and the building's own window draw their own icons. `hudIconScript` doesn't change them.
 - A `.script.lua` file returns its functions from `function data()`. The base game's `.script.tl` files return the
   table directly.
