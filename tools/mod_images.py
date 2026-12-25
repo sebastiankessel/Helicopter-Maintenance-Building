@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Builds the mod.io images, 1920x1080: _metadata/0.png (cover), 1.png (first gallery image, same card), 2.png
-(feature card: Cargo & Passenger Station Range) and 3.png (feature card: icons and click sound, v1.1).
+(feature card: Cargo & Passenger Station Range) and 3.png (feature card: icons and click sound, v1.1)
+and 4.png (feature card: sizes and looks, v2.0).
 Same look as Line Insights (line-manager-expanded/tools/mod_images.py) and Platform Picker: blue
 diagonal gradient, Lato, white bold title, amber bar, light summary, the in-game screenshot as a rounded card on
 the right, and the Kesso247 logo bottom-left (24 px in).
@@ -176,11 +177,45 @@ def icons_card():
     return bg
 
 
+def sizes_card():
+    bg = background()
+    d = ImageDraw.Draw(bg)
+    kick = font("Bold", 30)
+    x = 118
+    for ch in "HELICOPTER MAINTENANCE":
+        d.text((x, 190), ch, font=kick, fill=YELLOW)
+        x += d.textlength(ch, font=kick) + 5
+    big = font("Bold", 96)
+    d.text((118, 250), "Three sizes,", font=big, fill=WHITE)
+    d.text((118, 362), "two looks", font=big, fill=WHITE)
+    d.rectangle((122, 500, 252, 508), fill=YELLOW)
+    y = 556
+    name, body = font("Bold", 40), font("Light", 40)
+    for size, text in (("Small", "8 helicopters, 500 m"), ("Medium", "16 helicopters, 800 m"),
+                       ("Large", "32 helicopters, 1,200 m")):
+        d.text((120, y), size, font=name, fill=WHITE)
+        d.text((300, y), text, font=body, fill=SUB)
+        y += 62
+    y += 20
+    for line in wrap(d, "The look follows the year you build it.", body, 700):
+        d.text((120, y), line, font=body, fill=SUB)
+        y += 54
+    small = font("Regular", 28)
+    for i, (look, label) in enumerate((("shed", "Before 1980"), ("hangar", "From 1980"))):
+        shot = Image.open(os.path.join(ICONS, "preview_%s.png" % look)).convert("RGB")
+        top = 90 + i * 478
+        h = paste_card(bg, shot, 1080, top, 720)
+        d.text((1080, top + h + 14), label, font=small, fill=SUB)
+    add_logo(bg)
+    return bg
+
+
 img = cover()
 img.save(os.path.join(OUT, "0.png"), optimize=True)  # cover (mod grid)
 img.save(os.path.join(OUT, "1.png"), optimize=True)  # first gallery image
 range_card().save(os.path.join(OUT, "2.png"), optimize=True)  # feature card: Cargo & Passenger Station Range
 icons_card().save(os.path.join(OUT, "3.png"), optimize=True)  # feature card: icons and click sound (v1.1)
-for n in "0123":
+sizes_card().save(os.path.join(OUT, "4.png"), optimize=True)  # feature card: sizes and looks (v2.0)
+for n in "01234":
     p = os.path.join(OUT, n + ".png")
     print(n, Image.open(p).size, os.path.getsize(p))

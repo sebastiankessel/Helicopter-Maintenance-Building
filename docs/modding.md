@@ -115,6 +115,13 @@ The manual doesn't cover these yet. They come from the base game's files and fro
   `::/vehicle/helicopter/shared/sound/helicopter_light/helicopter_light_slow_blades.wav`,
   an engine loop without a fade at the end (Seb's choice). `selected_airdepot3.wav`, next to the heliport's, is a hangar
   door. The heliport's sound set is `iron_ore_mine`, which plays by industry production; don't copy it.
+- The maintenance window's cards are plugins of `MaintenanceStationEowExtensionPoint`
+  (`gui/entity_window/maintenance_station/`): pool 20, balance 30, statistics 40, vehicles 50. A
+  `react-plugin ::MaintenanceStationEowExtensionPoint` resource adds a card. This mod replaces the vehicles card instead,
+  so that the helicopters aren't listed twice. The window may pass a ref before the plugin's params.
+- `params.year` in a construction's `updateFn` is the year it was built; the base maintenance buildings pick their look
+  by it. The base saw mill's `industries/saw_mill/era_a_msc_hangar_2.mdl` has its open bays on +Y; `heliport.mdl` has its
+  doors on -X.
 - Mod tags come from mod.io at runtime. Tags in use include `Maintenance Building`, `Helicopter`, `Depot`,
   `Airport/Heliport`, `Script Mod`.
 
