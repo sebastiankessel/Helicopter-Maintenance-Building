@@ -10,7 +10,7 @@ local react = ug_require "::/gui/main/react.lua"
 local notification_react_util = ug_require "::/game_mechanics/notifications/types/notification_react_util.tl"
 local ConstructionMenuHudIconMaster = ug_require "::/gui/construction/constructionHudIconMaster.tl"
 
-local CONSTRUCTION = "/depots/air/heli_maint_station.con"
+local CONSTRUCTION = "/depots/air/heli_maint_station" -- every size
 local ICON = "::/gui/hud/icons/building_depot_helicopter_32.tga"
 
 local logged = {}
