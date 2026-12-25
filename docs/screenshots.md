@@ -7,6 +7,7 @@ Lato and the logo from `~/Development/kesso247-brand`:
 - `world.png`: the building placed in the world, with its 0 / 16 pool tag and its 800 m range circle.
 - `range_mod.png`: the building's window with the Maintenance range slider that Cargo & Passenger Station Range adds.
 - `bulldozer.png`: the bulldozer open (2026-12-23), taken before v1.1, so its pin is still the plain garage.
+- `fleet.png`: a medium building and its window with the fleet list (2026-12-25, v2.0).
 - `assets/icons/`: the pin's background and garage-and-helicopter icon, from the base game's `gui.zip`.
 
 Cards:
@@ -22,7 +23,9 @@ Cards:
   there is one.
 
 - `4.png`, feature card "Three sizes, two looks" (v2.0): the two preview pictures from `assets/icons/`. Replace them with
-  in-game shots when there are some. A card for the fleet list still needs a shot of the building's window.
+  in-game shots when there are some.
+- `5.png`, feature card "Helicopter fleet list" (v2.0): the Helicopter Fleet card from `fleet.png`, and a smaller crop of
+  the building from the same shot.
 
 Every new version updates the cards to match its features, in the same PR.
 
