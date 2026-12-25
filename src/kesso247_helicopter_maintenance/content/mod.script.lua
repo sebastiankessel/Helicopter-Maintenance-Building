@@ -88,6 +88,18 @@ local function addBuilding(part, model, scale, count)
 	flatten(part, -flatX, -16, flatX, FRONT + depth + 1)
 end
 
+-- The base script names its ground texture relative to itself ("road_maint_station.gtex"), but the game looks for it next
+-- to our .con files and logs "referenced ground texture not found". So point it at the base game's folder.
+local function fixGroundTextures(part)
+	for _, ground in ipairs(part.groundFaces or {}) do
+		for _, mode in ipairs(ground.modes or {}) do
+			if type(mode.key) == "string" and not mode.key:find("::", 1, true) and mode.key:sub(1, 1) ~= "/" then
+				mode.key = "::/depots/road/" .. mode.key
+			end
+		end
+	end
+end
+
 local function toHelicopters(result, sizeName, year)
 	-- Buildings from v1 have no size: they are medium.
 	local size = sizes[sizeName] or sizes.medium
@@ -106,6 +118,7 @@ local function toHelicopters(result, sizeName, year)
 	result.maintenanceCost = size.upkeep
 	local part = (result.subconstructions or {})[1]
 	if type(part) == "table" then
+		fixGroundTextures(part)
 		if type(year) == "number" and year < sizes.modernYear then
 			addBuilding(part, SHED, size.shed, size.sheds)
 		else
