@@ -21,6 +21,9 @@ Cards:
   the old one, and a smaller crop of `world.png` with the wrench tag. Replace the drawn pin with a real v1.1 shot when
   there is one.
 
+- `4.png`, feature card "Three sizes, two looks" (v2.0): the two preview pictures from `assets/icons/`. Replace them with
+  in-game shots when there are some. A card for the fleet list still needs a shot of the building's window.
+
 Every new version updates the cards to match its features, in the same PR.
 
 To rebuild with new screenshots: replace the files in `assets/screenshots/`, adjust the `*_CROP` boxes in the script,
