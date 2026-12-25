@@ -1,13 +1,27 @@
 {
     "archives": null,
     "files": [
+        "depots/air/heli_maint_building.lua",
         "depots/air/heli_maint_bulldoze.css.lua",
         "depots/air/heli_maint_bulldoze.res.lua",
         "depots/air/heli_maint_bulldoze.script.lua",
+        "depots/air/heli_maint_construction.lua",
+        "depots/air/heli_maint_fleet.css.lua",
+        "depots/air/heli_maint_fleet.res.lua",
+        "depots/air/heli_maint_fleet.script.lua",
+        "depots/air/heli_maint_hangar_large@2x.tga",
+        "depots/air/heli_maint_hangar_medium@2x.tga",
+        "depots/air/heli_maint_hangar_preview@2x.tga",
+        "depots/air/heli_maint_hangar_small@2x.tga",
         "depots/air/heli_maint_hud.script.lua",
+        "depots/air/heli_maint_shed_large@2x.tga",
+        "depots/air/heli_maint_shed_medium@2x.tga",
+        "depots/air/heli_maint_shed_preview@2x.tga",
+        "depots/air/heli_maint_shed_small@2x.tga",
+        "depots/air/heli_maint_sizes.lua",
         "depots/air/heli_maint_station.con.lua",
-        "depots/air/heli_maint_station@2x.tga",
-        "depots/air/heli_maint_station_preview@2x.tga",
+        "depots/air/heli_maint_station_large.con.lua",
+        "depots/air/heli_maint_station_small.con.lua",
         "mod.script.lua"
     ]
 }

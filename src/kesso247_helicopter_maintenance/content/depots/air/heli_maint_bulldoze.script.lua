@@ -9,8 +9,8 @@ local builtin = ug_require "::/gui/main/builtin.lua"
 local react = ug_require "::/gui/main/react.lua"
 local notification_react_util = ug_require "::/game_mechanics/notifications/types/notification_react_util.tl"
 local ConstructionMenuHudIconMaster = ug_require "::/gui/construction/constructionHudIconMaster.tl"
+local isOurBuilding = ug_require "kesso247_helicopter_maintenance::/depots/air/heli_maint_building.lua"
 
-local CONSTRUCTION = "/depots/air/heli_maint_station.con"
 local ICON = "::/gui/hud/icons/building_depot_helicopter_32.tga"
 
 local logged = {}
@@ -29,15 +29,6 @@ local function drawsDefaultDepotIcon(userParam)
 		if componentType == api.type.ComponentType.VEHICLE_DEPOT then return true end
 	end
 	return false
-end
-
-local function isOurBuilding(entity)
-	if entity < 0 or not api.engine.entityExists(entity) then return false end
-	if api.engine.getComponent(entity, api.type.ComponentType.VEHICLE_DEPOT) == nil then return false end
-	local owner = api.engine.system.streetConnectorSystem.getConstructionEntityForSubconstruction(entity)
-	if not owner or owner < 0 then return false end
-	local construction = api.engine.getComponent(owner, api.type.ComponentType.CONSTRUCTION)
-	return construction ~= nil and construction.fileName:find(CONSTRUCTION, 1, true) ~= nil
 end
 
 local Pin = react.RegisterRecipe("Kesso247HeliMaintPin", function()

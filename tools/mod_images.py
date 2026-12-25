@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Builds the mod.io images, 1920x1080: _metadata/0.png (cover), 1.png (first gallery image, same card), 2.png
-(feature card: Cargo & Passenger Station Range) and 3.png (feature card: icons and click sound, v1.1).
-Same look as Line Manager Stats (line-manager-expanded/tools/mod_images.py) and Easy Platform Choices: blue
+(feature card: Cargo & Passenger Station Range), 3.png (feature card: icons and click sound, v1.1),
+4.png (feature card: sizes and looks, v2.0) and 5.png (feature card: fleet list, v2.0).
+Same look as Line Insights (line-manager-expanded/tools/mod_images.py) and Platform Picker: blue
 diagonal gradient, Lato, white bold title, amber bar, light summary, the in-game screenshot as a rounded card on
 the right, and the Kesso247 logo bottom-left (24 px in).
 Dev only, not shipped. Needs Pillow.
@@ -14,6 +15,7 @@ Seb's in-game shots, in assets/screenshots/:
   range_mod.png  1272x556, the depot window with Cargo & Passenger Station Range's slider (2.png)
   bulldozer.png  1334x1716, the bulldozer before v1.1, with the plain garage pin (3.png). The card covers that pin with
                  the v1.1 one, drawn from the game's own images in assets/icons/. With a v1.1 shot, drop draw_pin().
+  fleet.png      3466x2254, a medium building and its window with the fleet list, v2.0 (5.png)
 A new screenshot needs new crops.
 """
 import os, sys
@@ -32,6 +34,9 @@ BULLDOZER = Image.open(os.path.join(SHOTS, "bulldozer.png")).convert("RGB")
 BULLDOZER_CROP = (330, 1130, 1130, 1500)  # the building with its pin
 PIN_BOX = (650, 1202, 92)  # x, y and width of the pin's body in bulldozer.png
 TAG_CROP = (1420, 1010, 1890, 1274)  # the building with its wrench tag in world.png
+FLEET = Image.open(os.path.join(SHOTS, "fleet.png")).convert("RGB")
+FLEET_CROP = (2256, 1170, 3380, 1524)  # the Helicopter Fleet card in the window
+HANGAR_CROP = (590, 1370, 1670, 2090)  # the building with its pool tag
 ICONS = os.path.join(ROOT, "assets/icons")
 W, H = 1920, 1080
 YELLOW = (240, 184, 64)
@@ -176,11 +181,74 @@ def icons_card():
     return bg
 
 
+def sizes_card():
+    bg = background()
+    d = ImageDraw.Draw(bg)
+    kick = font("Bold", 30)
+    x = 118
+    for ch in "HELICOPTER MAINTENANCE":
+        d.text((x, 190), ch, font=kick, fill=YELLOW)
+        x += d.textlength(ch, font=kick) + 5
+    big = font("Bold", 96)
+    d.text((118, 250), "Three sizes,", font=big, fill=WHITE)
+    d.text((118, 362), "two looks", font=big, fill=WHITE)
+    d.rectangle((122, 500, 252, 508), fill=YELLOW)
+    y = 556
+    name, body = font("Bold", 40), font("Light", 40)
+    for size, text in (("Small", "8 helicopters, 500 m"), ("Medium", "16 helicopters, 800 m"),
+                       ("Large", "32 helicopters, 1,200 m")):
+        d.text((120, y), size, font=name, fill=WHITE)
+        d.text((300, y), text, font=body, fill=SUB)
+        y += 62
+    y += 20
+    for line in wrap(d, "The look follows the year you build it.", body, 700):
+        d.text((120, y), line, font=body, fill=SUB)
+        y += 54
+    small = font("Regular", 28)
+    for i, (look, label) in enumerate((("shed", "Before 1980"), ("hangar", "From 1980"))):
+        shot = Image.open(os.path.join(ICONS, "preview_%s.png" % look)).convert("RGB")
+        top = 90 + i * 478
+        h = paste_card(bg, shot, 1080, top, 720)
+        d.text((1080, top + h + 14), label, font=small, fill=SUB)
+    add_logo(bg)
+    return bg
+
+
+def fleet_card():
+    bg = background()
+    d = ImageDraw.Draw(bg)
+    kick = font("Bold", 30)
+    x = 118
+    for ch in "HELICOPTER MAINTENANCE":
+        d.text((x, 190), ch, font=kick, fill=YELLOW)
+        x += d.textlength(ch, font=kick) + 5
+    big = font("Bold", 96)
+    d.text((118, 250), "Helicopter", font=big, fill=WHITE)
+    d.text((118, 362), "fleet list", font=big, fill=WHITE)
+    d.rectangle((122, 500, 252, 508), fill=YELLOW)
+    y = 556
+    body = font("Light", 40)
+    text = ("Click the building to see the helicopters it maintains, with their line, age and condition. "
+            "The one in the worst condition comes first. Click a name to open that helicopter.")
+    for line in wrap(d, text, body, 700):
+        d.text((120, y), line, font=body, fill=SUB)
+        y += 54
+    small = font("Regular", 28)
+    h = paste_card(bg, FLEET.crop(FLEET_CROP), 940, 130, 920)
+    d.text((940, 130 + h + 16), "In the building's window", font=small, fill=SUB)
+    h = paste_card(bg, FLEET.crop(HANGAR_CROP), 1160, 510, 700)
+    d.text((1160, 510 + h + 16), "The medium building", font=small, fill=SUB)
+    add_logo(bg)
+    return bg
+
+
 img = cover()
 img.save(os.path.join(OUT, "0.png"), optimize=True)  # cover (mod grid)
 img.save(os.path.join(OUT, "1.png"), optimize=True)  # first gallery image
 range_card().save(os.path.join(OUT, "2.png"), optimize=True)  # feature card: Cargo & Passenger Station Range
 icons_card().save(os.path.join(OUT, "3.png"), optimize=True)  # feature card: icons and click sound (v1.1)
-for n in "0123":
+sizes_card().save(os.path.join(OUT, "4.png"), optimize=True)  # feature card: sizes and looks (v2.0)
+fleet_card().save(os.path.join(OUT, "5.png"), optimize=True)  # feature card: fleet list (v2.0)
+for n in "012345":
     p = os.path.join(OUT, n + ".png")
     print(n, Image.open(p).size, os.path.getsize(p))
