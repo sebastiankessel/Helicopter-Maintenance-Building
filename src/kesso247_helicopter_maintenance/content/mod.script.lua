@@ -3,7 +3,7 @@
 -- updateScript params). The base road maintenance building itself is never changed.
 --
 -- Sizes are in heli_maint_sizes.lua. From 1980 the building looks like the base heliport's helicopter hangar, before
--- that like the base airfield's hangar, both scaled down. The look follows the year the building was placed. It
+-- that like the base saw mill's old timber shed (two of them for the large size). The look follows the year the building was placed. It
 -- replaces the road workshop and its props; the workshop's ground stays as the apron in front of the doors.
 local sizes = ug_require "kesso247_helicopter_maintenance::/depots/air/heli_maint_sizes.lua"
 
@@ -19,9 +19,10 @@ local HANGAR = {
 	x1 = -1.56, x2 = 48.83, y1 = -15.41, y2 = 48.80, height = 16.5, angle = math.pi / 2,
 }
 local SHED = {
-	id = "::/stations/air/airfield/af_hangar.mdl", -- doors on +Y
-	x1 = -28.76, x2 = 28.76, y1 = -23.28, y2 = 26.94, height = 15.14, angle = math.pi,
+	id = "::/industries/saw_mill/era_a_msc_hangar_2.mdl", -- open bays on +Y
+	x1 = -9.02, x2 = 9.02, y1 = -8.72, y2 = 7.59, height = 6.63, angle = math.pi,
 }
+local SHED_GAP = 1.5 -- between two sheds
 
 -- "::/depots/road/road_maint_station.script.lua@updateFn" -> "/depots/road/road_maint_station.script"
 local function normalize(fileName)
@@ -63,7 +64,8 @@ local function turnedFootprint(model)
 	return x1, x2, y1, y2
 end
 
-local function addBuilding(part, model, scale)
+-- count buildings side by side, doors to the street (-Y), front wall at FRONT, centred on x.
+local function addBuilding(part, model, scale, count)
 	-- Keep the workshop's ground (it becomes the apron), drop its building and props.
 	local kept = {}
 	for _, old in ipairs(part.models or {}) do
@@ -73,14 +75,17 @@ local function addBuilding(part, model, scale)
 		end
 	end
 	part.models = kept
-	-- Doors to the street (-Y), front wall at FRONT, centred on x.
 	local x1, x2, y1, y2 = turnedFootprint(model)
 	local halfX, depth, halfZ = (x2 - x1) / 2 * scale, (y2 - y1) * scale, model.height / 2 * scale
-	local tx, ty = -(x1 + x2) / 2 * scale, FRONT - y1 * scale
-	table.insert(part.models, { id = model.id, transf = place(tx, ty, 0, model.angle, scale) })
-	local flatX = math.max(halfX, APRON) + 1
+	local step = halfX * 2 + SHED_GAP
+	for i = 1, count do
+		local x = (i - (count + 1) / 2) * step
+		local transf = place(x - (x1 + x2) / 2 * scale, FRONT - y1 * scale, 0, model.angle, scale)
+		table.insert(part.models, { id = model.id, transf = transf })
+		addBox(part, x, FRONT + depth / 2, halfZ, halfX, depth / 2, halfZ)
+	end
+	local flatX = math.max(halfX + (count - 1) / 2 * step, APRON) + 1
 	flatten(part, -flatX, -16, flatX, FRONT + depth + 1)
-	addBox(part, 0, FRONT + depth / 2, halfZ, halfX, depth / 2, halfZ)
 end
 
 local function toHelicopters(result, sizeName, year)
@@ -102,9 +107,9 @@ local function toHelicopters(result, sizeName, year)
 	local part = (result.subconstructions or {})[1]
 	if type(part) == "table" then
 		if type(year) == "number" and year < sizes.modernYear then
-			addBuilding(part, SHED, size.shed)
+			addBuilding(part, SHED, size.shed, size.sheds)
 		else
-			addBuilding(part, HANGAR, size.hangar)
+			addBuilding(part, HANGAR, size.hangar, 1)
 		end
 	end
 end
