@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the mod.io images, 1920x1080: _metadata/0.png (cover), 1.png (first gallery image, same card), 2.png
 (feature card: Cargo & Passenger Station Range) and 3.png (feature card: icons and click sound, v1.1).
-Same look as Line Manager Stats (line-manager-expanded/tools/mod_images.py) and Easy Platform Choices: blue
+Same look as Line Insights (line-manager-expanded/tools/mod_images.py) and Platform Picker: blue
 diagonal gradient, Lato, white bold title, amber bar, light summary, the in-game screenshot as a rounded card on
 the right, and the Kesso247 logo bottom-left (24 px in).
 Dev only, not shipped. Needs Pillow.

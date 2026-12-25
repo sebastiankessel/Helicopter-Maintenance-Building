@@ -1,6 +1,6 @@
 # mod.io images (1920x1080, PNG)
 
-Same style as Line Manager Stats and Easy Platform Choices. `tools/mod_images.py` builds them in
+Same style as Line Insights and Platform Picker. `tools/mod_images.py` builds them in
 `src/kesso247_helicopter_maintenance/_metadata/` from Seb's in-game shots (2026-12-14) in `assets/screenshots/`, with
 Lato and the logo from `~/Development/kesso247-brand`:
 
